@@ -6,8 +6,9 @@ async function bootstrap() {
   const app = await NestFactory.create(AppModule);
   // Add this middleware to enable CORS
   app.enableCors({
-  origin: 'http://localhost:5173', // allow only this origin
-});
+    // how to add multiple origins
+    origin: ['http://localhost:5173', 'https://mth-ten.vercel.app/'], // allow these origins
+  });
   app.useGlobalPipes(
     new ValidationPipe({
       transform: true,

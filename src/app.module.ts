@@ -18,7 +18,7 @@ import { ListenedSongsService } from './listened-songs/listened-songs.service';
     UsersModule,
     AuthModule,
 
-    MongooseModule.forRoot('mongodb://localhost/mth-db', {
+    MongooseModule.forRoot(process.env.MONGO_URI??'', {
       onConnectionCreate: (connection: Connection) => {
         connection.on('connected', () => console.log('connected'));
         connection.on('open', () => console.log('open'));
