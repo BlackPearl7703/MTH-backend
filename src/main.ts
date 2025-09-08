@@ -7,8 +7,9 @@ async function bootstrap() {
   // Add this middleware to enable CORS
   app.enableCors({
     // how to add multiple origins
-    origin: ['http://localhost:5173', 'https://mth-ten.vercel.app/'], // allow these origins
-    methods: 'GET,HEAD,PUT,PATCH,POST,DELETE',
+    // origin: ['http://localhost:5173', 'https://mth-ten.vercel.app'], // allow these origins
+    origin: '*',
+    methods: '*',
     credentials: true,
   });
   app.useGlobalPipes(
