@@ -12,13 +12,16 @@ import { ListenedSongsModule } from './listened-songs/listened-songs.module';
 import { ListenedSongsService } from './listened-songs/listened-songs.service';
 // import { ListenedSongsModule } from './listened-songs/listened-songs.module';
 // import { ListenedSongsController } from './listened-songs/listened-songs.controller';
-
+import { config } from 'dotenv';
+config(); // loads .env file into process.env
+const uri = process.env.MONGO_URI ?? 'not-found';
+console.log('uri', uri);
 @Module({
   imports: [
     UsersModule,
     AuthModule,
 
-    MongooseModule.forRoot(process.env.MONGO_URI??'', {
+    MongooseModule.forRoot(uri, {
       onConnectionCreate: (connection: Connection) => {
         connection.on('connected', () => console.log('connected'));
         connection.on('open', () => console.log('open'));
